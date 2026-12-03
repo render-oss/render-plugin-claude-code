@@ -5,6 +5,12 @@ All notable changes to the Render plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-03
+
+### Changed
+
+- Synced `render-migrate-from-heroku` to `render-oss/skills` 8f74e78. The skill no longer tells you to set up a local Heroku MCP server. It uses one only if it's already connected. Otherwise it reads dyno sizes, add-on plans, Postgres details and config var names with read-only Heroku CLI commands, each of which goes through your command approval.
+
 ## [0.5.0] - 2026-11-27
 
 ### Changed
@@ -71,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `deploy-to-render` and `check-render-status` slash commands.
 - `render.yaml` validation hook.
 
+[0.5.1]: https://github.com/render-oss/render-plugin-claude-code/releases/tag/v0.5.1
 [0.5.0]: https://github.com/render-oss/render-plugin-claude-code/releases/tag/v0.5.0
 [0.4.1]: https://github.com/render-oss/render-plugin-claude-code/releases/tag/v0.4.1
 [0.4.0]: https://github.com/render-oss/render-plugin-claude-code/releases/tag/v0.4.0
