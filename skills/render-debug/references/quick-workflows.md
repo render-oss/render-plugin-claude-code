@@ -293,5 +293,5 @@ get_metrics(
 # 4. Verify:
 # - App binds to 0.0.0.0:$PORT
 # - Configured health check endpoint exists and responds quickly
-# - App becomes ready within the current window documented in deployments.md
+# - App becomes ready within the current window documented in ../../../shared/references/deployments.md
 ```

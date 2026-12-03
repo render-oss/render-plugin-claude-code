@@ -23,15 +23,15 @@ metadata:
 
 Blueprints define Render infrastructure as YAML (commonly `render.yaml` at the repo root). This skill focuses on **authoring**, **wiring**, **projects/environments**, **previews**, **validation**, and **immutable fields**. Heavy detail lives under `references/`.
 
-Before creating or modifying a Blueprint, read `references/blueprints.md` for the current specification-fetch, validation, repository-sync, and safety workflow.
+Before creating or modifying a Blueprint, read `../../shared/references/blueprints.md` for the current specification-fetch, validation, repository-sync, and safety workflow.
 
-For current compute-plan terminology, Plan IDs, and availability, use `references/compute-plans.md` instead of relying on plan catalogs embedded in examples.
+For current compute-plan terminology, Plan IDs, and availability, use `../../shared/references/compute-plans.md` instead of relying on plan catalogs embedded in examples.
 
-Before adding or changing a service-attached disk, read `references/persistent-disks.md` for current architectural constraints and configuration workflow.
+Before adding or changing a service-attached disk, read `../../shared/references/persistent-disks.md` for current architectural constraints and configuration workflow.
 
-Before wiring private-network addresses, ports, or discovery hostnames, read `references/private-networking.md`.
+Before wiring private-network addresses, ports, or discovery hostnames, read `../../shared/references/private-networking.md`.
 
-Before choosing a service type or translating its Dashboard name to Blueprint structure, read `references/service-types.md`.
+Before choosing a service type or translating its Dashboard name to Blueprint structure, read `../../shared/references/service-types.md`.
 
 ## When to Use
 
@@ -103,7 +103,7 @@ Common `runtime` values: **`node`**, **`python`**, **`go`**, **`ruby`**, **`rust
 
 ## Cross-Service Wiring
 
-Before configuring variables, secrets, secret files, or environment groups, read `references/environment-variables.md`.
+Before configuring variables, secrets, secret files, or environment groups, read `../../shared/references/environment-variables.md`.
 
 Service env vars under `envVars` can pull values from other resources instead of hardcoding secrets. Environment-group variables cannot reference services, databases, or other environment groups.
 
@@ -251,12 +251,12 @@ Deprecated names to avoid: `env` (use `runtime`), `redis` (use `keyvalue`), `aut
 
 | Document | Contents |
 |----------|----------|
-| `references/blueprints.md` | Current Blueprint specification, schema, validation, repository-sync, and safety workflow |
-| `references/compute-plans.md` | Current compute-plan terminology, Plan ID discovery, availability, and change behavior |
-| `references/environment-variables.md` | Current environment-variable documentation, secrets, groups, platform variables, and mutation safety |
-| `references/persistent-disks.md` | Service-attached disk constraints, current documentation, sizing, snapshots, and Blueprint workflow |
-| `references/private-networking.md` | Private-network scope, addresses, Blueprint references, discovery, ports, and isolation |
-| `references/service-types.md` | Service-type selection, execution models, and Blueprint naming |
+| `../../shared/references/blueprints.md` | Current Blueprint specification, schema, validation, repository-sync, and safety workflow |
+| `../../shared/references/compute-plans.md` | Current compute-plan terminology, Plan ID discovery, availability, and change behavior |
+| `../../shared/references/environment-variables.md` | Current environment-variable documentation, secrets, groups, platform variables, and mutation safety |
+| `../../shared/references/persistent-disks.md` | Service-attached disk constraints, current documentation, sizing, snapshots, and Blueprint workflow |
+| `../../shared/references/private-networking.md` | Private-network scope, addresses, Blueprint references, discovery, ports, and isolation |
+| `../../shared/references/service-types.md` | Service-type selection, execution models, and Blueprint naming |
 | `references/field-reference.md` | YAML fields by service type, database, groups, projects, previews, scaling, disk, static, Key Value |
 | `references/wiring-patterns.md` | `fromDatabase` / `fromService` / `fromGroup` examples and combined wiring patterns |
 | `references/common-mistakes.md` | Branch + previews, `buildFilter`, replicas, duplicates, preview plans, wiring mistakes |
@@ -264,7 +264,7 @@ Deprecated names to avoid: `env` (use `runtime`), `redis` (use `keyvalue`), `aut
 
 ## Related Skills
 
-- **render-deploy** — Deploy flows, Blueprint vs direct create, MCP/deeplinks
+- **render-deploy** — Deploy flows, Blueprint planning and approval, MCP/CLI operations
 - **render-env-vars** — Env var strategy, secrets, Dashboard vs Blueprint
 - **render-docker** — Dockerfile-backed services and image runtime nuances
 

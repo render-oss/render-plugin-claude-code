@@ -51,7 +51,7 @@ The only supported service-level generation values are `manual` and `automatic`.
 - For Postgres, `plan` and `previewPlan` must both use flexible compute plans or both use legacy compute plans.
 - If no preview compute plan is specified, Render uses the base resource's compute plan.
 
-Use `compute-plans.md` for current Plan IDs and availability rather than copying plan catalogs into this preview-specific reference.
+Use `../../../shared/references/compute-plans.md` for current Plan IDs and availability rather than copying plan catalogs into this preview-specific reference.
 
 ```yaml
 services:

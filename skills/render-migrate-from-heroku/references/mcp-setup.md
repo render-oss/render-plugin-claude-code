@@ -4,7 +4,7 @@ The Render MCP server is recommended for direct service creation and automated v
 
 ## Render MCP Server (Recommended)
 
-Follow [render-access.md](render-access.md) for the current hosted server, client setup, authentication, workspace selection, capability discovery, and fallback workflow. Verify Render access with a read-only operation before starting the migration.
+Follow [render-access.md](../../../shared/references/render-access.md) for the current hosted server, client setup, authentication, workspace selection, capability discovery, and fallback workflow. Verify Render access with a read-only operation before starting the migration.
 
 ## Heroku MCP Server (Optional)
 
@@ -34,4 +34,4 @@ After configuring, test your connections:
 - Ask: "List my Render services" — should return services via Render MCP (required)
 - Ask: "List my Heroku apps" — should return apps via Heroku MCP (optional)
 
-If Render MCP fails, troubleshoot it through [render-access.md](render-access.md). If Heroku MCP is not configured, the migration skill still works—it reads local project files and asks you to provide config var values manually.
+If Render MCP fails, troubleshoot it through [render-access.md](../../../shared/references/render-access.md). If Heroku MCP is not configured, the migration skill still works—it reads local project files and asks you to provide config var values manually.

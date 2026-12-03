@@ -2,17 +2,17 @@
 name: render-cli
 description: >-
   Installs and uses the Render CLI for deploys, logs, SSH, psql, Blueprint
-  validation, and automation. Use when the user needs to run Render CLI
+  planning, approval, validation, and automation. Use when the user needs to run Render CLI
   commands, script deploys in CI/CD, authenticate with an API key, query
   services non-interactively, or troubleshoot CLI auth issues.
   Trigger terms: render CLI, render login, render deploys, render logs,
-  render ssh, render psql, render blueprints validate, render skills,
+  render ssh, render psql, render blueprints validate, render ea blueprints, render skills,
   RENDER_API_KEY, non-interactive, CI/CD deploy.
 license: MIT
-compatibility: Render CLI v2.7.0+ (Homebrew, Linux/macOS, direct download)
+compatibility: Render CLI v2.7.0+ for validation; v2.35.0+ for public-alpha Blueprint operations. Inspect installed help for current capabilities.
 metadata:
   author: Render
-  version: "1.0.0"
+  version: "1.1.0"
   category: operations
 ---
 
@@ -20,7 +20,7 @@ metadata:
 
 The Render CLI manages services, databases, and deployments from the terminal. Supports interactive use, non-interactive scripting, and CI/CD automation.
 
-Before installing, authenticating, selecting a workspace, or running commands, read `references/render-access.md` for the current access and command-discovery workflow.
+Before installing, authenticating, selecting a workspace, or running commands, read `../../shared/references/render-access.md` for the current access and command-discovery workflow.
 
 ## When to Use
 
@@ -28,13 +28,13 @@ Before installing, authenticating, selecting a workspace, or running commands, r
 - **Tailing logs** in real time
 - **Opening psql** to a Render Postgres database
 - **SSHing** into a running service or launching an ephemeral shell
-- **Validating** a `render.yaml` Blueprint
+- **Validating, planning, and approving** a Blueprint
 - **Scripting** Render operations in CI/CD pipelines
 - **Installing** agent skills for AI coding tools
 
 ## Command Reference
 
-Use the installed CLI help or generated command reference as directed by `references/render-access.md` for the exact command surface and flags. The patterns below cover common operational workflows.
+Use the installed CLI help or generated command reference as directed by `../../shared/references/render-access.md` for the exact command surface and flags. The patterns below cover common operational workflows.
 
 ### Deploy patterns
 
@@ -59,6 +59,10 @@ render psql db-xxx -c "SELECT NOW();" -o json
 render psql db-xxx -c "SELECT id, email FROM users;" -o text -- --csv
 ```
 
+### Blueprint deployment
+
+Use **render-deploy** for the full remote-source, plan-review, approval, and workload-verification flow. Inspect `render ea blueprints --help` for public-alpha create/plan/approve/update commands; if unavailable, upgrade the CLI or use available MCP Blueprint tools. Local validation remains `render blueprints validate <file>`. Creation and planning do not apply resource changes, and approval does not wait for deployments to finish. Never chain approval after planning without inspecting its outcome and obtaining authorization for the reviewed plan.
+
 ## CI/CD Example (GitHub Actions)
 
 ```yaml
@@ -70,13 +74,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Install Render CLI
-        run: |
-          curl --fail-with-body --silent --show-error --location \
-            https://raw.githubusercontent.com/render-oss/cli/refs/heads/main/bin/install.sh \
-            --output /tmp/install-render-cli.sh
-          sudo sh /tmp/install-render-cli.sh
-          render --version
+      # Add a step that installs the Render CLI on the runner, following
+      # https://render.com/docs/cli#1-install-or-upgrade
       - name: Deploy
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
@@ -101,12 +100,12 @@ Override the configuration directory with `RENDER_CLI_CONFIG_DIR`. `RENDER_CLI_C
 
 | Document | Contents |
 |----------|----------|
-| `references/render-access.md` | Current CLI authentication, workspace, documentation, output, and authorization workflow |
+| `../../shared/references/render-access.md` | Current CLI authentication, workspace, documentation, output, and authorization workflow |
 | `references/command-cheatsheet.md` | Common operational command examples and scripting patterns |
 
 ## Related Skills
 
-- **render-deploy** — End-to-end deploy flows, MCP operations, Dashboard deeplinks
+- **render-deploy** — End-to-end deployments, Blueprint planning and approval through MCP or CLI
 - **render-blueprints** — `render.yaml` authoring and validation
 - **render-postgres** — Database connections, `render psql` usage
 - **render-debug** — Using `render logs` and `render ssh` for troubleshooting

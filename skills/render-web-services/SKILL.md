@@ -31,8 +31,8 @@ This skill covers **Web Service** behavior on Render: how traffic reaches your p
 Deeper patterns live under `references/` (health checks, domains, deploy phases).
 
 Before configuring or troubleshooting deploys and health checks, read `references/deployments.md`.
-Before attaching or changing a persistent disk, read `references/persistent-disks.md`.
-Before configuring or troubleshooting private connectivity or additional ports, read `references/private-networking.md`.
+Before attaching or changing a persistent disk, read `../../shared/references/persistent-disks.md`.
+Before configuring or troubleshooting private connectivity or additional ports, read `../../shared/references/private-networking.md`.
 
 ## Port Binding
 
@@ -76,7 +76,7 @@ See `references/custom-domains.md` for Dashboard steps, verification, and troubl
 - Attaching a disk disables **zero-downtime deploys**.
 - The disk is available only to the running service, not during builds or pre-deploy commands.
 - If the workload needs horizontal scaling or uninterrupted deploys, use shared external storage instead of a service-attached disk.
-- Follow `references/persistent-disks.md` for current support, configuration, mount-path, runtime-access, sizing, and snapshot behavior.
+- Follow `../../shared/references/persistent-disks.md` for current support, configuration, mount-path, runtime-access, sizing, and snapshot behavior.
 
 ## Deploy Lifecycle
 
@@ -93,8 +93,8 @@ Free Web Services have **separate limits**: services **spin down after inactivit
 | Health check design, timeouts, pitfalls | `references/health-check-patterns.md` |
 | Domains, DNS, TLS verification | `references/custom-domains.md` |
 | Deploy lifecycle, health checks, rollback, triggers | `references/deployments.md` |
-| Persistent disk constraints and configuration | `references/persistent-disks.md` |
-| Private-network addressing, ports, discovery, and troubleshooting | `references/private-networking.md` |
+| Persistent disk constraints and configuration | `../../shared/references/persistent-disks.md` |
+| Private-network addressing, ports, discovery, and troubleshooting | `../../shared/references/private-networking.md` |
 
 ## Related Skills
 

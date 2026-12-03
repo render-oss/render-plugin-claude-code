@@ -25,9 +25,9 @@ Activate this skill when users want to:
 
 ## Render Access
 
-Before reading service state, logs, metrics, or database health, follow `references/render-access.md` to establish access and verify the intended workspace. Prefer MCP when available; the CLI can provide service status and logs, while metrics and database queries require MCP.
+Before reading service state, logs, metrics, or database health, follow `../../shared/references/render-access.md` to establish access and verify the intended workspace. Prefer MCP when available; the CLI can provide service status and logs, while metrics and database queries require MCP.
 
-Before interpreting deploy or health-check state, read `references/deployments.md`.
+Before interpreting deploy or health-check state, read `../../shared/references/deployments.md`.
 
 ---
 
@@ -72,7 +72,7 @@ get_service(serviceId: "<id>")
 list_deploys(serviceId: "<service-id>", limit: 5)
 ```
 
-Follow `references/deployments.md` to interpret asynchronous and terminal states, identify the specific deploy, and verify the workload after it becomes live.
+Follow `../../shared/references/deployments.md` to interpret asynchronous and terminal states, identify the specific deploy, and verify the workload after it becomes live.
 
 ### Check Errors
 
@@ -289,9 +289,9 @@ render ssh <service-id>
 
 ## References
 
-- **Render access:** [references/render-access.md](references/render-access.md)
-- **Compute plans:** [references/compute-plans.md](references/compute-plans.md)
-- **Deployments:** [references/deployments.md](references/deployments.md)
+- **Render access:** [references/render-access.md](../../shared/references/render-access.md)
+- **Compute plans:** [references/compute-plans.md](../../shared/references/compute-plans.md)
+- **Deployments:** [references/deployments.md](../../shared/references/deployments.md)
 - **Metrics guide:** [references/metrics-guide.md](references/metrics-guide.md)
 
 ## Related Skills

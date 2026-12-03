@@ -26,14 +26,14 @@ Activate this skill when:
 
 ## Render Access
 
-Before reading logs, metrics, or database state, follow `references/render-access.md` to establish access and verify the intended workspace. Prefer MCP when available; the CLI can provide logs and deploy status, while metrics and structured database queries require MCP.
+Before reading logs, metrics, or database state, follow `../../shared/references/render-access.md` to establish access and verify the intended workspace. Prefer MCP when available; the CLI can provide logs and deploy status, while metrics and structured database queries require MCP.
 
 ---
 
 ## Debugging Workflow
 
-When the failure involves configuration or secrets, read `references/environment-variables.md` before inspecting or changing service variables.
-When the failure involves deploy state, rollout, health checks, restart, rollback, or shutdown, read `references/deployments.md` before diagnosing it.
+When the failure involves configuration or secrets, read `../../shared/references/environment-variables.md` before inspecting or changing service variables.
+When the failure involves deploy state, rollout, health checks, restart, rollback, or shutdown, read `../../shared/references/deployments.md` before diagnosing it.
 
 ### Step 1: Identify Failed Service
 
@@ -218,10 +218,10 @@ render deploys create <service-id> --wait
 
 ## References
 
-- **Render access:** [references/render-access.md](references/render-access.md)
-- **Environment variables:** [references/environment-variables.md](references/environment-variables.md)
-- **Compute plans:** [references/compute-plans.md](references/compute-plans.md)
-- **Deployments:** [references/deployments.md](references/deployments.md)
+- **Render access:** [references/render-access.md](../../shared/references/render-access.md)
+- **Environment variables:** [references/environment-variables.md](../../shared/references/environment-variables.md)
+- **Compute plans:** [references/compute-plans.md](../../shared/references/compute-plans.md)
+- **Deployments:** [references/deployments.md](../../shared/references/deployments.md)
 - **Error patterns:** [references/error-patterns.md](references/error-patterns.md)
 - **Metrics debugging:** [references/metrics-debugging.md](references/metrics-debugging.md)
 - **Database debugging:** [references/database-debugging.md](references/database-debugging.md)

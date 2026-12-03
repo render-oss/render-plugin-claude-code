@@ -1,6 +1,6 @@
 # Render CLI Command Cheatsheet
 
-For authentication, workspace selection, exact command discovery, and non-interactive output guidance, first read [render-access.md](render-access.md).
+For authentication, workspace selection, exact command discovery, and non-interactive output guidance, first read [render-access.md](../../../shared/references/render-access.md).
 
 ## Services
 

@@ -1,6 +1,6 @@
 # Runtime-specific environment-variable notes
 
-Read [environment-variables.md](environment-variables.md) and fetch the current default-variable reference before depending on a Render-injected variable's name, availability, build/runtime scope, or semantics. Do not use this file as a platform-variable catalog.
+Read [environment-variables.md](../../../shared/references/environment-variables.md) and fetch the current default-variable reference before depending on a Render-injected variable's name, availability, build/runtime scope, or semantics. Do not use this file as a platform-variable catalog.
 
 ## Worker concurrency
 

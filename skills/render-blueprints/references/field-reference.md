@@ -175,7 +175,7 @@ Each entry is typically keyed by `key` plus **one** of:
 
 ## disk
 
-Before configuring an attached service disk, read [persistent-disks.md](persistent-disks.md) for its architectural constraints and confirm the current schema in the Blueprint specification.
+Before configuring an attached service disk, read [persistent-disks.md](../../../shared/references/persistent-disks.md) for its architectural constraints and confirm the current schema in the Blueprint specification.
 
 | Field | Notes |
 |-------|-------|

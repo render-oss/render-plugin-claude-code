@@ -31,7 +31,7 @@ Render Key Value provides low-latency, Redis-compatible in-memory storage runnin
 
 For background worker setup and queue framework patterns, see **render-background-workers**. For Blueprint authoring, see **render-blueprints**.
 
-Before configuring or troubleshooting an internal Key Value connection, read `references/private-networking.md`.
+Before configuring or troubleshooting an internal Key Value connection, read `../../shared/references/private-networking.md`.
 
 ## Key Concepts
 
@@ -157,7 +157,7 @@ See `references/connection-examples.md` for client code in Node.js (ioredis, nod
 | Document | Contents |
 |----------|----------|
 | `references/compute-plans.md` | Current Plan IDs, specifications, availability, and Key Value plan changes |
-| `references/private-networking.md` | Current private-network scope, internal addressing, isolation, and troubleshooting |
+| `../../shared/references/private-networking.md` | Current private-network scope, internal addressing, isolation, and troubleshooting |
 | `references/connection-examples.md` | Client code for Node.js, Python, Ruby, Go |
 | `references/troubleshooting.md` | Auth errors, connection refused, memory full, migration from Redis 6 |
 

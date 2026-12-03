@@ -32,7 +32,7 @@ Apply this skill when the user:
 
 For deploy flows and Blueprint basics, see **render-deploy** and **render-blueprints**. For private networking between services, see **render-networking**. For env var patterns, see **render-env-vars**.
 
-Before configuring or troubleshooting an internal database connection, read `references/private-networking.md`.
+Before configuring or troubleshooting an internal database connection, read `../../shared/references/private-networking.md`.
 
 ## Connection Patterns
 
@@ -116,7 +116,7 @@ Shorthand (same tools): `list_postgres_instances()`, `get_postgres(postgresId)`,
 | Document | Contents |
 |----------|----------|
 | `references/compute-plans.md` | Current Postgres Plan IDs, connection limits, downtime, HA, and legacy-plan migration |
-| `references/private-networking.md` | Current private-network scope, internal addressing, isolation, and troubleshooting |
+| `../../shared/references/private-networking.md` | Current private-network scope, internal addressing, isolation, and troubleshooting |
 | `references/connection-guide.md` | Internal vs external URLs, SSL, allow list, Blueprint wiring, pooling, multi-database URLs, troubleshooting |
 | `references/backup-and-recovery.md` | Snapshots, PITR, `pg_dump` / `pg_restore`, restore flows, deletion, cross-region |
 | `references/performance-tuning.md` | `pg_stat_statements`, indexes, bloat, `EXPLAIN ANALYZE`, metrics, scaling |

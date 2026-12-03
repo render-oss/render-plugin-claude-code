@@ -29,9 +29,9 @@ Private services are identical to web services except they have **no public URL*
 
 For public-facing HTTP services, use **render-web-services**. For services that don't receive any traffic, use **render-background-workers**.
 
-Before configuring or troubleshooting private connectivity, read `references/private-networking.md`.
-Before attaching or changing a persistent disk, read `references/persistent-disks.md`.
-When choosing between a private service, web service, and worker, read `references/service-types.md`.
+Before configuring or troubleshooting private connectivity, read `../../shared/references/private-networking.md`.
+Before attaching or changing a persistent disk, read `../../shared/references/persistent-disks.md`.
+When choosing between a private service, web service, and worker, read `../../shared/references/service-types.md`.
 
 ## Private Service vs Background Worker
 
@@ -52,7 +52,7 @@ When choosing between a private service, web service, and worker, read `referenc
 - Can listen on **any port** (except restricted system ports)—not limited to HTTP or port 10000
 - Supports **any protocol**: HTTP, gRPC, TCP, WebSocket, custom binary protocols
 - Same build/deploy lifecycle as web services (build command, start command, pre-deploy)
-- Supports persistent disks and Docker runtime. A disk-backed private service stays **single-instance** and cannot use autoscaling or zero-downtime deploys; follow `references/persistent-disks.md` for details.
+- Supports persistent disks and Docker runtime. A disk-backed private service stays **single-instance** and cannot use autoscaling or zero-downtime deploys; follow `../../shared/references/persistent-disks.md` for details.
 
 ## Connecting to a Private Service
 
@@ -87,7 +87,7 @@ You can also reference a specific env var from the private service using `envVar
 Private services **must bind to at least one port**. If your process does not need to receive traffic, create a background worker instead.
 
 - Bind to `0.0.0.0` (not `127.0.0.1` or `localhost`)
-- The `PORT` env var defaults to `10000`; confirm current restrictions in `references/private-networking.md` before choosing another port
+- The `PORT` env var defaults to `10000`; confirm current restrictions in `../../shared/references/private-networking.md` before choosing another port
 - For non-HTTP protocols (gRPC, TCP), configure your server on the desired port and tell consumers the `hostport`
 
 ## Blueprint Configuration
@@ -162,10 +162,10 @@ services:
 
 | Document | Contents |
 |----------|----------|
-| `references/private-networking.md` | Current private-network scope, addresses, ports, discovery, isolation, and troubleshooting |
+| `../../shared/references/private-networking.md` | Current private-network scope, addresses, ports, discovery, isolation, and troubleshooting |
 | `references/patterns.md` | Microservice topology, gRPC setup, and sidecar patterns |
-| `references/persistent-disks.md` | Service-attached disk constraints, configuration, sizing, and snapshots |
-| `references/service-types.md` | Service-type selection and execution models |
+| `../../shared/references/persistent-disks.md` | Service-attached disk constraints, configuration, sizing, and snapshots |
+| `../../shared/references/service-types.md` | Service-type selection and execution models |
 
 ## Related Skills
 

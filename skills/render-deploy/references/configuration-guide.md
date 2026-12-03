@@ -4,7 +4,7 @@ Common configuration patterns, best practices, and troubleshooting for Render de
 
 ## Environment Variables
 
-Read [environment-variables.md](environment-variables.md) before inspecting or changing configuration. It defines the current documentation, source-of-truth, Blueprint wiring, secret handling, environment-group precedence, and mutation workflow.
+Read [environment-variables.md](../../../shared/references/environment-variables.md) before inspecting or changing configuration. It defines the current documentation, source-of-truth, Blueprint wiring, secret handling, environment-group precedence, and mutation workflow.
 
 ---
 
@@ -205,7 +205,7 @@ Do not confuse these command limits with idle spin-down: a Free web service spin
 
 **Use internal URLs for better performance:**
 
-Read [private-networking.md](private-networking.md) for current private-network scope and connection requirements.
+Read [private-networking.md](../../../shared/references/private-networking.md) for current private-network scope and connection requirements.
 
 Use `fromDatabase` to populate an environment variable with the database's internal connection string.
 
@@ -381,7 +381,7 @@ services:
 
 **Symptom:** Service crashes with "undefined variable" errors
 
-**Solution:** Follow [environment-variables.md](environment-variables.md), add the missing key through the intended source of truth, and deploy the applicable configuration change.
+**Solution:** Follow [environment-variables.md](../../../shared/references/environment-variables.md), add the missing key through the intended source of truth, and deploy the applicable configuration change.
 
 ### Issue 2: Port Binding Errors
 
@@ -475,7 +475,7 @@ routes:
 
 ## Additional Resources
 
-- Current Blueprint authoring and validation workflow: [blueprints.md](blueprints.md)
-- Service Types: [service-types.md](service-types.md)
+- Current Blueprint authoring and validation workflow: [blueprints.md](../../../shared/references/blueprints.md)
+- Service Types: [service-types.md](../../../shared/references/service-types.md)
 - Runtimes: [runtimes.md](runtimes.md)
 - Official Render Docs: https://render.com/docs

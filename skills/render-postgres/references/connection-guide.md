@@ -1,6 +1,6 @@
 # Database connection guide (Render Managed Postgres)
 
-Read [private-networking.md](private-networking.md) first when configuring or troubleshooting an internal connection.
+Read [private-networking.md](../../../shared/references/private-networking.md) first when configuring or troubleshooting an internal connection.
 
 ## URL formats
 

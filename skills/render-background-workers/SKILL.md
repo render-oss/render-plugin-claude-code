@@ -29,9 +29,9 @@ This skill explains **worker** services on Render: processes that **consume jobs
 
 Per-framework setup and signal-handling detail: `references/queue-framework-setup.md`, `references/graceful-shutdown.md`.
 
-Before deploying, restarting, or changing shutdown behavior, read `references/deployments.md`.
-Before configuring or troubleshooting a worker's outbound private-network connection, read `references/private-networking.md`.
-When choosing between a worker, cron job, and Workflow, read `references/service-types.md`.
+Before deploying, restarting, or changing shutdown behavior, read `../../shared/references/deployments.md`.
+Before configuring or troubleshooting a worker's outbound private-network connection, read `../../shared/references/private-networking.md`.
+When choosing between a worker, cron job, and Workflow, read `../../shared/references/service-types.md`.
 
 ## How Workers Work
 
@@ -70,7 +70,7 @@ See `references/queue-framework-setup.md` for minimal app + YAML examples.
 ## Graceful Shutdown
 
 - Workers should: **(1)** stop accepting new jobs, **(2)** finish the current job or **checkpoint** progress, **(3)** close connections, **(4)** exit **0**.
-- Follow `references/deployments.md` for Render's current drain, signal, and shutdown-delay behavior.
+- Follow `../../shared/references/deployments.md` for Render's current drain, signal, and shutdown-delay behavior.
 
 Language- and framework-specific handlers: `references/graceful-shutdown.md`.
 
@@ -110,9 +110,9 @@ Optional: **`maxShutdownDelaySeconds`** on the worker service for longer drainin
 |--------|------|
 | Celery, Sidekiq, BullMQ, Asynq, Oban setup + YAML | `references/queue-framework-setup.md` |
 | SIGTERM, `maxShutdownDelaySeconds`, per-language patterns | `references/graceful-shutdown.md` |
-| Deploy lifecycle, shutdown, restart, and verification | `references/deployments.md` |
-| Private-network scope, internal addresses, and troubleshooting | `references/private-networking.md` |
-| Service-type selection and execution models | `references/service-types.md` |
+| Deploy lifecycle, shutdown, restart, and verification | `../../shared/references/deployments.md` |
+| Private-network scope, internal addresses, and troubleshooting | `../../shared/references/private-networking.md` |
+| Service-type selection and execution models | `../../shared/references/service-types.md` |
 
 ## Related Skills
 

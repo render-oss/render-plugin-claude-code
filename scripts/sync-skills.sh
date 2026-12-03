@@ -4,6 +4,8 @@ set -euo pipefail
 REPO_URL="https://github.com/render-oss/skills"
 SKILLS_SUBDIR="skills"
 PLUGIN_SKILLS_DIR="skills"
+# Written by export-skills.py; must match SHARED_DIR there.
+SHARED_DIR="shared/references"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -52,7 +54,7 @@ fi
 
 echo "Found ${#SKILLS[@]} skills: ${SKILLS[*]}"
 
-rm -rf "$TARGET_DIR"
+rm -rf "$TARGET_DIR" "$REPO_ROOT/$SHARED_DIR"
 mkdir -p "$TARGET_DIR"
 
 for skill in "${SKILLS[@]}"; do
@@ -61,5 +63,11 @@ for skill in "${SKILLS[@]}"; do
   echo "  $skill ($file_count files)"
 done
 
+# Replace remote CLI installers, share references that skills copy verbatim,
+# and check links. See scripts/export-skills.py.
 echo ""
-echo "Synced ${#SKILLS[@]} skills into $PLUGIN_SKILLS_DIR/"
+echo "Adapting skills for the plugin directory ..."
+python3 "$SCRIPT_DIR/export-skills.py" "$REPO_ROOT"
+
+echo ""
+echo "Synced ${#SKILLS[@]} skills into $PLUGIN_SKILLS_DIR/ ($(find "$REPO_ROOT/$PLUGIN_SKILLS_DIR" "$REPO_ROOT/$SHARED_DIR" -type f 2>/dev/null | wc -l | tr -d ' ') files)"

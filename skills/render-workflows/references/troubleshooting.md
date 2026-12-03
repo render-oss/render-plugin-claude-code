@@ -6,7 +6,14 @@ Use this reference for common Render Workflows setup, registration, execution, a
 
 ### `render workflows` or a subcommand is unavailable
 
-Run `render --version` and upgrade the CLI. Different workflow features arrived in different versions; this skill uses 2.16.0 or later for scaffolding, local development, and CLI deployment.
+Run `render --version` and upgrade the CLI if needed. Key workflow feature baselines:
+
+- **2.12.0+**: local task development (`render workflows dev`)
+- **2.16.0+**: scaffolding (`render workflows init`) and CLI deployment (`render workflows create`)
+- **2.29.0+**: local `ctx.metadata` run IDs in `render workflows dev`
+- **2.35.0+**: `render workflows flows` commands (`list`, `get`, `runs`, `steps`)
+- **2.37.0+**: local durable flows & crash replay in `render workflows dev` and `render workflows flows list --local`
+- **2.38.0+**: inline step attempt inspection (`render workflows flows runs steps attempts list/show`)
 
 On macOS with Homebrew:
 
@@ -87,11 +94,14 @@ Do not restore direct calls as a workaround; direct calls would bypass distribut
 
 ## Task Registration
 
+When tasks work locally but not remotely, explain that `--local` queries the local dev server; remote listing reads a deployed workflow version. Check the released version, its registration logs, synchronous entrypoint imports, the exact `{workflow-slug}/{task-name}` identifier, and credentials on the calling service. Read the deployed task identifier from the Dashboard, CLI task list for the ready workflow version, or API response, and compare it with the caller’s string. A syntactically valid slug can still identify the wrong workflow or task.
+
 ### Local task list is empty or missing tasks
 
 | Cause | Resolution |
 |---|---|
-| Missing `--local` | Use `render workflows tasks list --local`. |
+| Missing `--local` | Use `render workflows tasks list --local` for tasks, or `render workflows flows list --local` for flows (CLI 2.37.0+). |
+| Flow missing from `tasks list --local` | Starting in CLI 2.37.0, `render workflows tasks list --local` lists only tasks; run `render workflows flows list --local` to list local flows. |
 | Server is not running | Start `render workflows dev` in another terminal first. |
 | Python module is not incorporated | Import its `Workflows` object and combine apps with `Workflows.from_workflows(...)`. |
 | TypeScript module is not imported | Add a synchronous module import to the entrypoint. |
@@ -148,6 +158,25 @@ Verify the task option name first:
 
 Then resolve current timeout bounds and compute-plan IDs from [Limits and Pricing for Render Workflows](https://render.com/docs/workflows-limits). Do not substitute a remembered legacy plan name.
 
+## Flows
+
+### Flow run fails with a `DeterminismError`
+
+A replay made different `ctx` calls than the recorded history: a step was added, removed, reordered, renamed, or given different arguments. Common causes are reading the clock, random values, or external state in flow code outside a step, iterating an unordered collection. Move non-deterministic work into steps. Catching the error does not help, because the run still fails. See [flows.md](flows.md#rules-for-flow-code).
+
+### Flow fails even though it catches an error
+
+Catch only `StepError`. A determinism error, a `ctx` call from inside a step, or a canceled run stops the run even when flow code catches the error. Catching `StepError` after retry exhaustion is supported in TypeScript SDK **1.7.0+** (`stepName`/`originalMessage` added in **1.10.0+**) and Python SDK **1.8.0+** (`from render.workflows import StepError`). Python SDK 1.7.0 kept an exhausted step fatal even if caught — check the installed version before using `except StepError:` for a fallback step.
+
+### Flow rejects a call or registration
+
+- A Python flow or step function is `async`: Python flows and steps must be sync.
+- Python runtime is 3.10 with Python SDK 1.9.0+: upgrade to Python 3.11 or later.
+- A flow has a retry policy: set `retry` on its steps instead.
+- A flow calls `ctx.invoke` or `ctx.sleep` on an SDK or backend that does not support it yet: verify `FlowContext` in the installed SDK and backend rollout using [flows.md](flows.md#durable-sleep) rather than assuming from `FlowRunStatus` enum values. A task passing a flow to `ctx.run` is a separate unsupported operation.
+- A step's function makes a `ctx` call, or a TypeScript flow runs `ctx` calls concurrently: make `ctx` calls one at a time from the flow function.
+- A step has no name: pass the step name as the first argument to `ctx.step`.
+
 ## API Client
 
 ### `await Render()` fails in Python
@@ -165,7 +194,7 @@ Use `Render` without `await` in synchronous code.
 
 ### Unauthorized or API key missing
 
-The SDK uses `RENDER_API_KEY` unless a token is passed to the constructor. Confirm that the key belongs to a user with access to the workflow's workspace. Never log or commit the key.
+The SDK uses `RENDER_API_KEY` unless a token is passed to the constructor. Verify it is actually set on the calling web service, not only in your terminal or the workflow service. Confirm that the key belongs to a user with access to the workflow's workspace. Never log or commit the key.
 
 ### Client wait was aborted but the run continues
 
@@ -220,3 +249,23 @@ Workflows are valid Blueprint services (`type: workflow`). Common failures:
 | Blueprint rejected for duplicate name | A Blueprint-managed workflow with that `name` already exists in the workspace | Rename the service, or adopt the existing resource instead of creating a second one |
 
 Do not copy the stale Workflows FAQ bullet that says Blueprints cannot manage workflows. Confirm against the [changelog](https://render.com/changelog/added-blueprint-support-for-render-workflows) and `https://render.com/schema/render.yaml.json`.
+
+## Durable Workflow Failures
+
+
+Read [flows.md](flows.md) for the execution contract and [durability.md](durability.md) for replay diagnosis and recovery checks.
+
+| Symptom | Investigation and action |
+| --- | --- |
+| Missing `workflow` / `step`, or unsupported-method error | Check the installed SDK revision and backend feature availability; an older release or a stub cannot execute durable work |
+| Async Python definition rejected | Use synchronous Python workflow definitions and step functions; verify the installed SDK signature |
+| Registered task passed to `ctx.step` | Extract a plain helper for inline work; `ctx.invoke` is a separate capability requiring availability verification |
+| Parallel or nested context calls rejected | Sequence durable steps and keep context calls outside step bodies |
+| Replay mismatch | Inspect the identified step, inputs, name, and call order; move nondeterminism into steps and preserve stable input ordering |
+| External effect happened twice | Check for a crash after the effect but before the completion record; use business-level idempotency |
+| Interrupted step fails after recovery | Inspect persisted attempt counts and retry budget; infrastructure interruptions consume it |
+| OOM in inline work | The workflow process shares the memory limit; reduce memory use or resize before starting a new run; OOM is terminal |
+| Failure caught but run still fails | Determinism and other terminal runtime errors are not business errors to swallow; inspect the actual error type/reason |
+| Local helpers pass but recovery is unknown | Run against a supported durable backend; ordinary local task execution does not prove history persistence or replay |
+
+Never repair a replay mismatch by discarding recorded history automatically. Use a fresh development run with corrected code to validate the fix. Existing runs are intended to retain their original code version.

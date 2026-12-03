@@ -65,7 +65,7 @@ get_metrics(
 | 85-95% | Danger | Investigate immediately |
 | >95% | Critical | OOM imminent |
 
-Use the resource's reported memory limit instead of inferring capacity from a legacy plan name. When the current plan specification matters, fetch it using [compute-plans.md](compute-plans.md).
+Use the resource's reported memory limit instead of inferring capacity from a legacy plan name. When the current plan specification matters, fetch it using [compute-plans.md](../../../shared/references/compute-plans.md).
 
 **High memory causes:**
 - Memory leaks (objects not garbage collected)
