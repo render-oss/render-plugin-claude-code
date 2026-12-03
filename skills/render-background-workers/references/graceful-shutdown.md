@@ -4,7 +4,7 @@ Render stops worker instances during **deploys**, **manual restarts**, and **sca
 
 ## Platform behavior
 
-Follow [deployments.md](deployments.md) for Render's current drain, signal, and shutdown-delay behavior. Set the available shutdown delay to cover the longest job you are willing to let complete, plus time for cleanup.
+Follow [deployments.md](../../../shared/references/deployments.md) for Render's current drain, signal, and shutdown-delay behavior. Set the available shutdown delay to cover the longest job you are willing to let complete, plus time for cleanup.
 
 ## General pattern
 

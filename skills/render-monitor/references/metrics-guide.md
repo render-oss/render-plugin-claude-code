@@ -26,7 +26,7 @@ Comprehensive guide to understanding and acting on Render service metrics.
 
 **What it measures:** Percentage of allocated CPU being used.
 
-Interpret CPU utilization relative to the service's selected compute plan and workload. Use [compute-plans.md](compute-plans.md) when current CPU specifications matter instead of inferring them from legacy plan names.
+Interpret CPU utilization relative to the service's selected compute plan and workload. Use [compute-plans.md](../../../shared/references/compute-plans.md) when current CPU specifications matter instead of inferring them from legacy plan names.
 
 **Actions for high CPU:**
 1. Profile code for inefficient operations
@@ -54,7 +54,7 @@ Interpret CPU utilization relative to the service's selected compute plan and wo
 
 **What it measures:** Memory being used by the service in bytes.
 
-Interpret memory relative to the resource's reported limit rather than mapping legacy plan names to memorized byte values. Use [compute-plans.md](compute-plans.md) when current memory specifications matter.
+Interpret memory relative to the resource's reported limit rather than mapping legacy plan names to memorized byte values. Use [compute-plans.md](../../../shared/references/compute-plans.md) when current memory specifications matter.
 
 **Actions for high memory:**
 1. Profile for memory leaks
@@ -150,7 +150,7 @@ Compare `instance_count` trends with `cpu_usage` and `http_request_count`:
 
 **What it measures:** Number of active database connections.
 
-Connection limits vary by Postgres compute plan. Fetch the current limit through [compute-plans.md](compute-plans.md), then compare active connections with that limit.
+Connection limits vary by Postgres compute plan. Fetch the current limit through [compute-plans.md](../../../shared/references/compute-plans.md), then compare active connections with that limit.
 
 **Actions for high connections:**
 1. Implement connection pooling (PgBouncer)

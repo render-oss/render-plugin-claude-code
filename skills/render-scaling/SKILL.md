@@ -18,7 +18,7 @@ metadata:
 
 This skill covers how to scale **Web Services**, **Private Services**, and **Background Workers** on Render: manual instance counts, autoscaling with a **Pro workspace or higher**, compute plan choices, and platform limits. Deeper guidance lives under `references/`.
 
-When a service has or might need an attached disk, read `references/persistent-disks.md` before choosing a scaling architecture.
+When a service has or might need an attached disk, read `../../shared/references/persistent-disks.md` before choosing a scaling architecture.
 
 ## When to Use
 
@@ -110,7 +110,7 @@ Do not rely on `numInstances` to cap autoscaling when a `scaling` block is prese
 | Topic | File |
 |--------|------|
 | Compute plans and vertical vs horizontal scaling | `references/compute-plans.md` |
-| Persistent disk constraints and storage alternatives | `references/persistent-disks.md` |
+| Persistent disk constraints and storage alternatives | `../../shared/references/persistent-disks.md` |
 | Enabling autoscaling, targets, min/max, mistakes, previews | `references/autoscaling-guide.md` |
 
 ## Related Skills

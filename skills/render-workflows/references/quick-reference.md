@@ -96,7 +96,7 @@ task(
 
 Python task defaults on the registration container are `default_retry`, `default_timeout`, and `default_plan` on `Workflows(...)`.
 
-Do not copy plan IDs, compute specifications, timeout bounds, or prices from this reference. Resolve current values from [compute-plans.md](compute-plans.md) and [Limits and Pricing for Render Workflows](https://render.com/docs/workflows-limits).
+Do not copy plan IDs, compute specifications, timeout bounds, or prices from this reference. Resolve current values from [compute-plans.md](../../../shared/references/compute-plans.md) and [Limits and Pricing for Render Workflows](https://render.com/docs/workflows-limits).
 
 Retry fields:
 

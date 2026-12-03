@@ -30,7 +30,7 @@ list_key_value()
 
 ### Environment Variables
 
-Follow [environment-variables.md](environment-variables.md) for the current configuration and mutation workflow. Deployment-specific configuration notes continue in [configuration-guide.md](configuration-guide.md).
+Follow [environment-variables.md](../../../shared/references/environment-variables.md) for the current configuration and mutation workflow. Deployment-specific configuration notes continue in [configuration-guide.md](configuration-guide.md).
 
 ### Port Binding
 
@@ -83,13 +83,13 @@ When services connect to databases in the same Render account, use `fromDatabase
 
 ### Health Checks
 
-Follow [deployments.md](deployments.md) for current health-check behavior and endpoint guidance.
+Follow [deployments.md](../../../shared/references/deployments.md) for current health-check behavior and endpoint guidance.
 
 ## Quick Reference
 
 ### MCP Tools (Preferred)
 
-Follow [render-access.md](render-access.md) and inspect the tools currently available instead of relying on a fixed tool catalog.
+Follow [render-access.md](../../../shared/references/render-access.md) and inspect the tools currently available instead of relying on a fixed tool catalog.
 
 ### CLI Commands
 ```bash
@@ -115,8 +115,8 @@ render deploys create <service-id> --wait
 - Docker: [../assets/docker.yaml](../assets/docker.yaml)
 
 ### Documentation
-- Current Blueprint authoring and validation workflow: [blueprints.md](blueprints.md)
-- Service types explained: [service-types.md](service-types.md)
+- Current Blueprint authoring and validation workflow: [blueprints.md](../../../shared/references/blueprints.md)
+- Service types explained: [service-types.md](../../../shared/references/service-types.md)
 - Runtime options: [runtimes.md](runtimes.md)
 - Configuration guide: [configuration-guide.md](configuration-guide.md)
 
@@ -136,7 +136,7 @@ render deploys create <service-id> --wait
 
 **Issue:** Missing environment variables in Dashboard
 
-**Solution:** Follow [environment-variables.md](environment-variables.md), identify the intended source of truth, and add the missing keys without exposing secret values.
+**Solution:** Follow [environment-variables.md](../../../shared/references/environment-variables.md), identify the intended source of truth, and add the missing keys without exposing secret values.
 
 ---
 

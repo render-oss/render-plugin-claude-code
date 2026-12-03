@@ -50,7 +50,7 @@ render logs -r <service-id> --level error -o json | grep "not defined"
 
 **Fix Procedure:**
 
-1. Read [environment-variables.md](environment-variables.md), identify the intended source of truth, and inspect existing keys without exposing values.
+1. Read [environment-variables.md](../../../shared/references/environment-variables.md), identify the intended source of truth, and inspect existing keys without exposing values.
 2. Add the missing key through that configuration surface, using current Blueprint wiring for resource references and an appropriate secret mechanism for sensitive values.
 3. Commit and push if the service is Blueprint-managed; otherwise apply the authorized service configuration change.
 4. Trigger the applicable deploy so the new value becomes active.
@@ -324,7 +324,7 @@ buildCommand: npm ci --prefer-offline && npm run build
 
 ### Problem: Health Check Timeout
 
-Read [deployments.md](deployments.md) for current health-check behavior, timing, and service-type support before diagnosing this failure.
+Read [deployments.md](../../../shared/references/deployments.md) for current health-check behavior, timing, and service-type support before diagnosing this failure.
 
 **Symptoms:**
 - `Health check timeout`

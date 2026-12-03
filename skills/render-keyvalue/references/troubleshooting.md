@@ -13,7 +13,7 @@ This only applies to external connections. Internal connections from Render serv
 
 ## Connection refused (internal URL)
 
-Read [private-networking.md](private-networking.md) for the complete private-connectivity checklist.
+Read [private-networking.md](../../../shared/references/private-networking.md) for the complete private-connectivity checklist.
 
 **Cause:** The resources do not share the required private-network scope, project-environment isolation blocks the connection, or the Key Value instance is not yet available.
 

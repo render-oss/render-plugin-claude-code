@@ -4,6 +4,8 @@ set -euo pipefail
 REPO_URL="https://github.com/render-oss/skills"
 SKILLS_SUBDIR="skills"
 PLUGIN_SKILLS_DIR="skills"
+# Written by export-skills.py; must match SHARED_DIR there.
+SHARED_DIR="shared/references"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -52,21 +54,20 @@ fi
 
 echo "Found ${#SKILLS[@]} skills: ${SKILLS[*]}"
 
-rm -rf "$TARGET_DIR"
+rm -rf "$TARGET_DIR" "$REPO_ROOT/$SHARED_DIR"
 mkdir -p "$TARGET_DIR"
 
 for skill in "${SKILLS[@]}"; do
   cp -R "$SOURCE_DIR/$skill" "$TARGET_DIR/$skill"
-  # Keep upstream CLI installation guidance compatible with the plugin directory.
-  # Link to the vendor instructions instead of embedding a remote installer.
-  while IFS= read -r -d '' doc; do
-    sed 's@^- Linux/macOS: .*https://raw[.]githubusercontent[.]com/render-oss/cli/main/bin/install[.]sh.*$@- Linux/macOS: follow the [Render CLI installation instructions](https://render.com/docs/cli#1-install-or-upgrade).@' \
-      "$doc" > "$TMPDIR/skill-document.md"
-    cat "$TMPDIR/skill-document.md" > "$doc"
-  done < <(find "$TARGET_DIR/$skill" -type f -name '*.md' -print0)
   file_count="$(find "$TARGET_DIR/$skill" -type f | wc -l | tr -d ' ')"
   echo "  $skill ($file_count files)"
 done
 
+# Replace remote CLI installers, share references that skills copy verbatim,
+# and check links. See scripts/export-skills.py.
 echo ""
-echo "Synced ${#SKILLS[@]} skills into $PLUGIN_SKILLS_DIR/"
+echo "Adapting skills for the plugin directory ..."
+python3 "$SCRIPT_DIR/export-skills.py" "$REPO_ROOT"
+
+echo ""
+echo "Synced ${#SKILLS[@]} skills into $PLUGIN_SKILLS_DIR/ ($(find "$REPO_ROOT/$PLUGIN_SKILLS_DIR" "$REPO_ROOT/$SHARED_DIR" -type f 2>/dev/null | wc -l | tr -d ' ') files)"

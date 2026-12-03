@@ -1,6 +1,6 @@
 # Cross-Service Wiring Patterns
 
-Read [environment-variables.md](environment-variables.md) first for current syntax discovery, secret handling, precedence, and mutation safety. When wiring an internal service address or discovery hostname, also read [private-networking.md](private-networking.md). This reference retains cross-resource wiring examples for `render.yaml`.
+Read [environment-variables.md](../../../shared/references/environment-variables.md) first for current syntax discovery, secret handling, precedence, and mutation safety. When wiring an internal service address or discovery hostname, also read [private-networking.md](../../../shared/references/private-networking.md). This reference retains cross-resource wiring examples for `render.yaml`.
 
 ---
 

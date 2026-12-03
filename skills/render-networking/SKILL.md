@@ -27,7 +27,7 @@ Render’s **private network** lets services talk to each other without exposing
 - **Free-tier** web services and **who can send vs receive** private traffic
 - **Environment isolation** (with a Pro workspace or higher) or **AWS PrivateLink** for private egress/ingress patterns
 
-Before designing, configuring, or troubleshooting private connectivity, read `references/private-networking.md`. For architecture examples and Blueprint patterns, see `references/communication-patterns.md`.
+Before designing, configuring, or troubleshooting private connectivity, read `../../shared/references/private-networking.md`. For architecture examples and Blueprint patterns, see `references/communication-patterns.md`.
 
 ## Private Connection Essentials
 
@@ -53,7 +53,7 @@ Short summaries; full diagrams and Blueprint notes live in `references/communica
 
 | Document | Purpose |
 |----------|---------|
-| `references/private-networking.md` | Current private-network capabilities, addressing, discovery, ports, isolation, and troubleshooting |
+| `../../shared/references/private-networking.md` | Current private-network capabilities, addressing, discovery, ports, isolation, and troubleshooting |
 | `references/communication-patterns.md` | Gateway, worker→DB, mesh, URL construction, and Blueprint `fromService` patterns |
 
 ## Related Skills

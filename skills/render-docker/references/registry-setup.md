@@ -80,4 +80,4 @@ image:
 
 ## Auto-deploy and prebuilt images
 
-Follow [deployments.md](deployments.md) for current trigger and mutable-tag behavior. Combine **immutable tags or digests** with your release pipeline so each deploy points at an explicit artifact.
+Follow [deployments.md](../../../shared/references/deployments.md) for current trigger and mutable-tag behavior. Combine **immutable tags or digests** with your release pipeline so each deploy points at an explicit artifact.

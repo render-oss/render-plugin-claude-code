@@ -24,7 +24,7 @@ metadata:
 
 Render Workflows is an SDK-based product for orchestrating long-running distributed tasks. A workflow is the deployed service. It registers two kinds of functions: tasks and flows.
 
-When choosing between a Workflow, cron job, and background worker, read [references/service-types.md](references/service-types.md).
+When choosing between a Workflow, cron job, and background worker, read [references/service-types.md](../../shared/references/service-types.md).
 
 Use Render SDK 1.x APIs (`render>=1.0.1` for Python or `@renderinc/sdk` version 1.x for TypeScript). Local validation requires Render CLI 2.12.0 or later. Use CLI 2.16.0 or later when using the complete optional scaffolding and CLI deployment flow. Prefer the latest compatible releases. Python and TypeScript SDK 1.7.0 add durable flows; verify backend support separately. SDK 1.5.0 and CLI 2.32.0 alone do not enable durable workflows.
 
@@ -206,9 +206,9 @@ For replay errors or recovery testing, read [references/durability.md](reference
 
 Creating or releasing a workflow changes the user's Render account. Only do it when deployment is part of the request and the selected primitive has been validated where execution is supported.
 
-Before deploying or interpreting deploy status, read [references/deployments.md](references/deployments.md), including its Workflow-specific task-registration behavior.
+Before deploying or interpreting deploy status, read [references/deployments.md](../../shared/references/deployments.md), including its Workflow-specific task-registration behavior.
 
-Before accessing deployed resources, follow [references/render-access.md](references/render-access.md) for authentication, secrets, and workspace selection.
+Before accessing deployed resources, follow [references/render-access.md](../../shared/references/render-access.md) for authentication, secrets, and workspace selection.
 
 Confirm the intended branch and region, and ensure the exact code to deploy is committed and pushed to GitHub, GitLab, or Bitbucket. Neither path deploys uncommitted local changes.
 
@@ -221,7 +221,7 @@ Two creation paths. MCP supports neither.
 
 ### Deploy with a Blueprint (preferred)
 
-Read [references/blueprints.md](references/blueprints.md) for the current specification, remote-source requirements, validation, and sync behavior. Apply the Workflow-specific constraints below.
+Read [references/blueprints.md](../../shared/references/blueprints.md) for the current specification, remote-source requirements, validation, and sync behavior. Apply the Workflow-specific constraints below.
 
 Do **not** set `plan` on a workflow service. Task compute is configured in code (`plan` on the task), not on the service.
 
@@ -310,19 +310,19 @@ If deployment fails, read [references/troubleshooting.md](references/troubleshoo
 
 Do not hard-code compute-plan IDs, resource specifications, quotas, retention periods, or prices in this skill or its references.
 
-Before setting a task's `plan`, estimating cost, or advising on capacity, consult [references/compute-plans.md](references/compute-plans.md) and [Limits and Pricing for Render Workflows](https://render.com/docs/workflows-limits). Keep only API-shape constraints needed to write correct code in the skill.
+Before setting a task's `plan`, estimating cost, or advising on capacity, consult [references/compute-plans.md](../../shared/references/compute-plans.md) and [Limits and Pricing for Render Workflows](https://render.com/docs/workflows-limits). Keep only API-shape constraints needed to write correct code in the skill.
 
 ## References
 
-- [references/render-access.md](references/render-access.md): shared authentication, secrets, workspace selection, and CLI usage
-- [references/blueprints.md](references/blueprints.md): shared Blueprint specification, validation, and sync guidance
+- [references/render-access.md](../../shared/references/render-access.md): shared authentication, secrets, workspace selection, and CLI usage
+- [references/blueprints.md](../../shared/references/blueprints.md): shared Blueprint specification, validation, and sync guidance
 - [references/flows.md](references/flows.md): flow APIs, examples, execution rules, clients, and CLI inspection
 - [references/durability.md](references/durability.md): replay diagnosis and recovery verification
 
 - [references/quick-reference.md](references/quick-reference.md): task APIs, clients, and legacy context upgrades
-- [references/compute-plans.md](references/compute-plans.md): current compute-plan guidance for task `plan` values
-- [references/deployments.md](references/deployments.md): deploy lifecycle and Workflow task registration
-- [references/service-types.md](references/service-types.md): choosing between Workflows and other service types
+- [references/compute-plans.md](../../shared/references/compute-plans.md): current compute-plan guidance for task `plan` values
+- [references/deployments.md](../../shared/references/deployments.md): deploy lifecycle and Workflow task registration
+- [references/service-types.md](../../shared/references/service-types.md): choosing between Workflows and other service types
 - [references/task-patterns.md](references/task-patterns.md): chaining, fan-out, retries, cron triggers, and cross-workflow calls
 - [references/local-development.md](references/local-development.md): local server, CLI runs, environment configuration, and limitations
 - [references/troubleshooting.md](references/troubleshooting.md): common setup, registration, execution, and client failures

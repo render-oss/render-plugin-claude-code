@@ -31,7 +31,7 @@ Render uses **BuildKit** for Docker builds. All compute service types that suppo
 
 For full Blueprint authoring, see **render-blueprints**. For end-to-end deploy flows, see **render-deploy**.
 
-Before deploying a built or prebuilt image, read `references/deployments.md` for current trigger, lifecycle, health-check, and signal behavior.
+Before deploying a built or prebuilt image, read `../../shared/references/deployments.md` for current trigger, lifecycle, health-check, and signal behavior.
 
 ## Render Docker Builds
 
@@ -98,7 +98,7 @@ Private **base images** (for `runtime: docker`) or **prebuilt images** (`runtime
 
 Supports common registries (Docker Hub, GHCR, ECR, Google Artifact Registry, and others). Step-by-step per provider: `references/registry-setup.md`.
 
-Prebuilt-image services do not automatically deploy when a mutable registry tag moves. After publishing a new image, trigger a manual deploy through the Dashboard or a supported API or deploy-hook flow. Prefer immutable tags or digests so each deploy identifies an explicit artifact; follow `references/deployments.md` for the complete trigger and verification workflow.
+Prebuilt-image services do not automatically deploy when a mutable registry tag moves. After publishing a new image, trigger a manual deploy through the Dashboard or a supported API or deploy-hook flow. Prefer immutable tags or digests so each deploy identifies an explicit artifact; follow `../../shared/references/deployments.md` for the complete trigger and verification workflow.
 
 ## Layer Caching
 
@@ -109,7 +109,7 @@ Prebuilt-image services do not automatically deploy when a mutable registry tag 
 
 - Render builds **linux/amd64**. Avoid assumptions about other architectures in production images.
 - **Port binding** matches native services: bind HTTP to **`0.0.0.0:$PORT`** (Render sets `PORT`).
-- **Health checks** use the same platform behavior described in `references/deployments.md`.
+- **Health checks** use the same platform behavior described in `../../shared/references/deployments.md`.
 - **Secret files** from Render appear under **`/etc/secrets/`** — do not rely on repo-root secret paths inside the container unless you copy or mount them explicitly in the image.
 
 ## `.dockerignore` and Start Commands
@@ -124,7 +124,7 @@ Prebuilt-image services do not automatically deploy when a mutable registry tag 
 | `references/dockerfile-patterns.md` | Multi-stage templates (Node, Python, Go, Ruby, Rust, static sites) |
 | `references/registry-setup.md` | Docker Hub, GHCR, ECR, Artifact Registry + Blueprint wiring |
 | `references/optimization-guide.md` | Layer order, `.dockerignore`, BuildKit cache mounts, debugging |
-| `references/deployments.md` | Deploy triggers, lifecycle, health checks, shutdown, and verification |
+| `../../shared/references/deployments.md` | Deploy triggers, lifecycle, health checks, shutdown, and verification |
 
 ## Related Skills
 

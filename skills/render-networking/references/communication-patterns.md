@@ -1,6 +1,6 @@
 # Private network communication patterns
 
-Architecture examples and implementation notes for Render’s private network. Read [private-networking.md](private-networking.md) first for current platform behavior and limits.
+Architecture examples and implementation notes for Render’s private network. Read [private-networking.md](../../../shared/references/private-networking.md) first for current platform behavior and limits.
 
 ## Gateway pattern
 
@@ -45,7 +45,7 @@ Ensure the producer service type supports private networking and that region/wor
 
 ## Per-instance discovery
 
-Use per-instance discovery only when the application must implement custom instance selection, retries, health aggregation, or per-instance metrics. Prefer the normal internal hostname for ordinary service-to-service calls. Follow [private-networking.md](private-networking.md) for the current discovery hostname and resolver behavior.
+Use per-instance discovery only when the application must implement custom instance selection, retries, health aggregation, or per-instance metrics. Prefer the normal internal hostname for ordinary service-to-service calls. Follow [private-networking.md](../../../shared/references/private-networking.md) for the current discovery hostname and resolver behavior.
 
 ## Crossing private-network boundaries
 

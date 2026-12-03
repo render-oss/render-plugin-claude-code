@@ -28,15 +28,15 @@ Git-backed services need pushed code accessible to Render. Blueprints always rea
 
 ## Establish access and scope
 
-Read [references/render-access.md](references/render-access.md) before accessing Render. Verify the intended workspace and current tool capabilities; pass the confirmed `workspaceId` on MCP resource calls that support it. Reuse existing access and ask about workspace identity only if unresolved.
+Read [references/render-access.md](../../shared/references/render-access.md) before accessing Render. Verify the intended workspace and current tool capabilities; pass the confirmed `workspaceId` on MCP resource calls that support it. Reuse existing access and ask about workspace identity only if unresolved.
 
 Before changing resources, establish which existing Blueprint or services belong to this deployment. Do not create another Blueprint merely because an earlier planning attempt failed. Explain the intended resources and applicable costs using [references/compute-plans.md](references/compute-plans.md).
 
 ## Blueprint deployment
 
-Read [references/blueprints.md](references/blueprints.md) before authoring, creating, planning, updating, or approving a Blueprint. It defines the shared lifecycle, capability checks, planning outcomes, adoption behavior, auto-sync, and manual-value handling.
+Read [references/blueprints.md](../../shared/references/blueprints.md) before authoring, creating, planning, updating, or approving a Blueprint. It defines the shared lifecycle, capability checks, planning outcomes, adoption behavior, auto-sync, and manual-value handling.
 
-1. **Prepare the file.** Generate or update the repository's Blueprint at its intended path. Consult the current specification through the shared reference. Read [references/service-types.md](references/service-types.md), [references/runtimes.md](references/runtimes.md), and [references/environment-variables.md](references/environment-variables.md) as needed. Use [references/private-networking.md](references/private-networking.md) when wiring services; place related resources in the same region unless directed otherwise. Framework examples are in [references/deployment-details.md](references/deployment-details.md).
+1. **Prepare the file.** Generate or update the repository's Blueprint at its intended path. Consult the current specification through the shared reference. Read [references/service-types.md](../../shared/references/service-types.md), [references/runtimes.md](references/runtimes.md), and [references/environment-variables.md](../../shared/references/environment-variables.md) as needed. Use [references/private-networking.md](../../shared/references/private-networking.md) when wiring services; place related resources in the same region unless directed otherwise. Framework examples are in [references/deployment-details.md](references/deployment-details.md).
 2. **Validate.** Run `render blueprints validate <file>` when available, or use the current validation API/schema workflow in the shared reference. Fix errors. Local validation does not create a plan or deploy anything.
 3. **Publish the intended revision.** Inspect the Git remote, branch, and diff. Commit and push only within the user's authorization, preserving unrelated work. Verify the file exists remotely at the selected branch and repository-relative path. A merge into `main` is not required. For an already approved Blueprint, check auto-sync before pushing: that push may itself apply changes.
 4. **Create or plan.** For a new Blueprint, use `create_blueprint` or `render ea blueprints create`; for an existing one, use `plan_blueprint` or `render ea blueprints plan`. Creation already plans the first sync. Pass the intended branch explicitly when supplying a repo URL. Choose separate resources versus adoption and explain future auto-sync behavior before proceeding.
@@ -44,7 +44,7 @@ Read [references/blueprints.md](references/blueprints.md) before authoring, crea
 6. **Apply when authorized.** After the user authorizes applying the reviewed plan, call `approve_blueprint` or `render ea blueprints approve` with the Blueprint ID and required manual values. Reuse authorization that already covers this reviewed plan. Providing secrets or accepting costs alone is not deployment approval. Never chain approval blindly after creation or planning. Pass secret values only through the required input mechanism; in chat and final reports, name the variables without repeating their values.
 7. **Verify the workloads.** Approval returns before the sync and deployments finish. Follow the verification workflow below; do not report a successful deployment from approval or Blueprint status alone.
 
-For a settings change, follow the update semantics in [references/blueprints.md](references/blueprints.md). Changing branch/path can produce a plan; changing name/auto-sync alone does not. Settings can persist even if planning fails.
+For a settings change, follow the update semantics in [references/blueprints.md](../../shared/references/blueprints.md). Changing branch/path can produce a plan; changing name/auto-sync alone does not. Settings can persist even if planning fails.
 
 ### Dashboard fallback
 
@@ -54,12 +54,12 @@ Use [references/blueprint-dashboard.md](references/blueprint-dashboard.md) when 
 
 1. Analyze the codebase and confirm the source and required resource configuration.
 2. Use the available MCP creation tool or CLI `render services create` after inspecting its schema/help. [references/direct-creation.md](references/direct-creation.md) contains MCP examples. Creation can immediately provision and deploy resources, so ensure it is within the user's authorized scope.
-3. Supply required variables using [references/environment-variables.md](references/environment-variables.md), preferably during creation when supported. If repo access fails, guide the user to connect the Git provider, then retry after access is resolved.
+3. Supply required variables using [references/environment-variables.md](../../shared/references/environment-variables.md), preferably during creation when supported. If repo access fails, guide the user to connect the Git provider, then retry after access is resolved.
 4. Record the returned service/deploy IDs and verify the resulting workloads.
 
 ## Verify and report
 
-Read [references/deployments.md](references/deployments.md) to monitor the specific resulting deploys through terminal states and verify application behavior. For Blueprints, use `get_blueprint` when available to identify managed resources, then inspect their individual deployments, logs, and health. CLI users can inspect resources with `render services` and `render deploys`.
+Read [references/deployments.md](../../shared/references/deployments.md) to monitor the specific resulting deploys through terminal states and verify application behavior. For Blueprints, use `get_blueprint` when available to identify managed resources, then inspect their individual deployments, logs, and health. CLI users can inspect resources with `render services` and `render deploys`.
 
 Use [references/post-deploy-checks.md](references/post-deploy-checks.md) for the checklist and [references/troubleshooting-basics.md](references/troubleshooting-basics.md) for basic triage. Use `render-debug` for deeper diagnosis.
 

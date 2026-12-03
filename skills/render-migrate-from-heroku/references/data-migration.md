@@ -10,7 +10,7 @@ Before generating any migration commands, verify readiness:
 2. **Render Key Value is provisioned** (if Key Value data needs migrating) — use a Key Value ID the user already supplied, or call `list_key_value()` when live discovery is requested and needed. Note the ID for the Dashboard deeplink in Step 5d.
 3. **Check source database size** — use Heroku MCP `pg_info` (look for `Data Size`), or ask the user to run `heroku pg:info -a <app>` and paste the output.
 4. **Compare disk sizes** — warn if Heroku `Data Size` exceeds the `diskSizeGB` configured on the Render side. If it does, the user needs to increase `diskSizeGB` before restoring.
-5. **Render CLI** — required only for the under-2-GB `render psql` route. Follow [render-access.md](render-access.md) to install or authenticate it and verify the intended workspace. The traditional `pg_restore` route instead requires the Render external connection string and PostgreSQL client tools.
+5. **Render CLI** — required only for the under-2-GB `render psql` route. Follow [render-access.md](../../../shared/references/render-access.md) to install or authenticate it and verify the intended workspace. The traditional `pg_restore` route instead requires the Render external connection string and PostgreSQL client tools.
 
 6. **`pg_dump` and `pg_restore`** — check that the user has PostgreSQL client tools installed locally:
 

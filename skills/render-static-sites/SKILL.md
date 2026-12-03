@@ -31,7 +31,7 @@ Deploys static frontends (React, Vue, Hugo, Gatsby, Docusaurus, Jekyll, etc.) to
 
 For SSR frameworks (Next.js, Nuxt, SvelteKit) that need a running server, use **render-web-services** instead. For Blueprint authoring, see **render-blueprints**.
 
-When choosing between a static site and a web service, read `references/service-types.md`.
+When choosing between a static site and a web service, read `../../shared/references/service-types.md`.
 
 ## Static Site vs Web Service
 
@@ -152,7 +152,7 @@ Usage beyond included allowances can incur additional cost. Confirm current allo
 |----------|----------|
 | `references/routing-and-headers.md` | Redirect types, rewrite rules, header patterns, SPA config |
 | `references/framework-configs.md` | Build commands and publish paths for 10+ frameworks |
-| `references/service-types.md` | Service-type selection and execution models |
+| `../../shared/references/service-types.md` | Service-type selection and execution models |
 
 ## Related Skills
 

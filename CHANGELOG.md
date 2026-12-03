@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Refreshed all 22 bundled skills from `render-oss/skills`, including Blueprint planning and approval through MCP or CLI, explicit workspace selection, and durable Workflows flows and recovery guidance.
-- Replaced inline Render CLI installer examples with official installation links and preserved that adjustment in the skill sync script. Updated the README installation guidance and removed an illustrative installer command from the earlier changelog entry.
+- Replaced inline Render CLI installer examples with official installation links, including the GitHub Actions example in `render-cli` that downloaded `install.sh` and ran it with `sudo sh`. The sync now does this in `scripts/export-skills.py` and fails if a download-and-run installer remains. Updated the README installation guidance and removed an illustrative installer command from the earlier changelog entry.
+- Shared reference files that upstream copies into several skills now ship once, in `shared/references/`, with skill links pointing there. This removes 39 duplicate files (161 to 123). The sync checks that every relative link still resolves.
 
 ### Fixed
 

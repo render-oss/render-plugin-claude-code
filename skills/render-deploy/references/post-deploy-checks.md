@@ -1,6 +1,6 @@
 # Post-deploy checks
 
-Use this after any deploy or service creation. First follow [deployments.md](deployments.md) to identify the specific deploy, monitor it to a terminal state, and choose service-type-appropriate verification. Keep the checks below short; stop when one fails.
+Use this after any deploy or service creation. First follow [deployments.md](../../../shared/references/deployments.md) to identify the specific deploy, monitor it to a terminal state, and choose service-type-appropriate verification. Keep the checks below short; stop when one fails.
 
 ## 1) Confirm deploy status
 
@@ -14,7 +14,7 @@ list_deploys(serviceId: "<service-id>", limit: 1)
 ## 2) Verify service health
 
 - For web services, exercise the intended public behavior and any configured health endpoint.
-- For other service types, use the verification appropriate to the workload in [deployments.md](deployments.md).
+- For other service types, use the verification appropriate to the workload in [deployments.md](../../../shared/references/deployments.md).
 
 ## 3) Scan recent error logs
 

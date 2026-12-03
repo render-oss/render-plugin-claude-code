@@ -20,7 +20,7 @@ metadata:
 
 The Render CLI manages services, databases, and deployments from the terminal. Supports interactive use, non-interactive scripting, and CI/CD automation.
 
-Before installing, authenticating, selecting a workspace, or running commands, read `references/render-access.md` for the current access and command-discovery workflow.
+Before installing, authenticating, selecting a workspace, or running commands, read `../../shared/references/render-access.md` for the current access and command-discovery workflow.
 
 ## When to Use
 
@@ -34,7 +34,7 @@ Before installing, authenticating, selecting a workspace, or running commands, r
 
 ## Command Reference
 
-Use the installed CLI help or generated command reference as directed by `references/render-access.md` for the exact command surface and flags. The patterns below cover common operational workflows.
+Use the installed CLI help or generated command reference as directed by `../../shared/references/render-access.md` for the exact command surface and flags. The patterns below cover common operational workflows.
 
 ### Deploy patterns
 
@@ -74,13 +74,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Install Render CLI
-        run: |
-          curl --fail-with-body --silent --show-error --location \
-            https://raw.githubusercontent.com/render-oss/cli/refs/heads/main/bin/install.sh \
-            --output /tmp/install-render-cli.sh
-          sudo sh /tmp/install-render-cli.sh
-          render --version
+      # Add a step that installs the Render CLI on the runner, following
+      # https://render.com/docs/cli#1-install-or-upgrade
       - name: Deploy
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
@@ -105,7 +100,7 @@ Override the configuration directory with `RENDER_CLI_CONFIG_DIR`. `RENDER_CLI_C
 
 | Document | Contents |
 |----------|----------|
-| `references/render-access.md` | Current CLI authentication, workspace, documentation, output, and authorization workflow |
+| `../../shared/references/render-access.md` | Current CLI authentication, workspace, documentation, output, and authorization workflow |
 | `references/command-cheatsheet.md` | Common operational command examples and scripting patterns |
 
 ## Related Skills

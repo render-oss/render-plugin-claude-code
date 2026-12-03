@@ -30,8 +30,8 @@ This skill covers **Cron Job** services on Render: how schedules run, what the p
 
 Expression cheat sheets, framework `startCommand` examples, and Heroku Scheduler migration mapping live under `references/`.
 
-Before configuring or troubleshooting a cron job's outbound private-network connection, read `references/private-networking.md`.
-When choosing between a cron job, worker, and Workflow, read `references/service-types.md`.
+Before configuring or troubleshooting a cron job's outbound private-network connection, read `../../shared/references/private-networking.md`.
+When choosing between a cron job, worker, and Workflow, read `../../shared/references/service-types.md`.
 
 ## Configuration
 
@@ -101,8 +101,8 @@ services:
 
 | Topic | File |
 |--------|------|
-| Private-network scope, internal addresses, and troubleshooting | `references/private-networking.md` |
-| Service-type selection and execution models | `references/service-types.md` |
+| Private-network scope, internal addresses, and troubleshooting | `../../shared/references/private-networking.md` |
+| Service-type selection and execution models | `../../shared/references/service-types.md` |
 | Expression examples, framework commands, errors, env vars | `references/cron-patterns.md` |
 | Heroku Scheduler → Render mapping, blueprint example | `references/migration-from-scheduler.md` |
 

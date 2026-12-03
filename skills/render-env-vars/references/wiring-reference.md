@@ -1,6 +1,6 @@
 # Blueprint environment variable wiring
 
-Read [environment-variables.md](environment-variables.md) first for current syntax discovery, secret handling, precedence, and mutation safety. This reference retains task-specific cross-resource wiring examples. Pair it with the **render-blueprints** skill for service structure, previews, and validation.
+Read [environment-variables.md](../../../shared/references/environment-variables.md) first for current syntax discovery, secret handling, precedence, and mutation safety. This reference retains task-specific cross-resource wiring examples. Pair it with the **render-blueprints** skill for service structure, previews, and validation.
 
 ## `fromDatabase` — database properties
 

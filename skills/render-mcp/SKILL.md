@@ -22,7 +22,7 @@ The Render MCP server lets AI coding tools manage Render resources directly. Thi
 
 Action skills (render-deploy, render-debug, render-monitor) use MCP tools for their workflows. If MCP is not connected, use a capable CLI when available or set up MCP using this skill.
 
-Before configuring, troubleshooting, or using Render MCP, read `references/render-access.md` for the current server, authentication, workspace, capability-discovery, and fallback workflow.
+Before configuring, troubleshooting, or using Render MCP, read `../../shared/references/render-access.md` for the current server, authentication, workspace, capability-discovery, and fallback workflow.
 
 ## When to Use
 
@@ -34,7 +34,7 @@ Before configuring, troubleshooting, or using Render MCP, read `references/rende
 
 ## Current Setup and Capabilities
 
-Follow `references/render-access.md` to fetch the current MCP documentation, configure the client, verify read-only access, select the intended workspace, and inspect the tools actually available. Do not rely on a memorized tool catalog.
+Follow `../../shared/references/render-access.md` to fetch the current MCP documentation, configure the client, verify read-only access, select the intended workspace, and inspect the tools actually available. Do not rely on a memorized tool catalog.
 
 If the user has not identified their AI tool, ask which tool they use before giving client-specific setup instructions. Prefer the official Render plugin or connector and its browser-based OAuth flow when available. For a manual API-key setup, create a key at `https://dashboard.render.com/u/settings#api-keys` and use the hosted endpoint `https://mcp.render.com/mcp`.
 
@@ -63,7 +63,7 @@ claude mcp add --transport http render https://mcp.render.com/mcp --header "Auth
 
 Restart Claude Code and verify with `list_services()`. To replace a stale manual configuration, run `claude mcp remove render` before adding it again.
 
-For Codex, follow the current OAuth or API-key configuration fetched through `references/render-access.md`. If the configuration obtains its bearer token from `RENDER_API_KEY`, that variable must be available in the environment where Codex starts; restart Codex after changing it.
+For Codex, follow the current OAuth or API-key configuration fetched through `../../shared/references/render-access.md`. If the configuration obtains its bearer token from `RENDER_API_KEY`, that variable must be available in the environment where Codex starts; restart Codex after changing it.
 
 ### Empty results and workspace selection
 
@@ -81,7 +81,7 @@ See `references/troubleshooting.md` for connection errors, auth failures, timeou
 
 | Document | Contents |
 |----------|----------|
-| `references/render-access.md` | Current MCP and CLI access, authentication, workspace, capability-discovery, and authorization workflow |
+| `../../shared/references/render-access.md` | Current MCP and CLI access, authentication, workspace, capability-discovery, and authorization workflow |
 | `references/troubleshooting.md` | Connection errors, auth failures, tool-specific issues, timeout handling |
 
 ## Related Skills

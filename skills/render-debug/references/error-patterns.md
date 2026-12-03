@@ -60,7 +60,7 @@ list_logs(
 
 **Fix Strategy:**
 
-1. Read [environment-variables.md](environment-variables.md) and determine whether the service is managed through a Blueprint, Dashboard configuration, or an API/MCP operation.
+1. Read [environment-variables.md](../../../shared/references/environment-variables.md) and determine whether the service is managed through a Blueprint, Dashboard configuration, or an API/MCP operation.
 2. Inspect existing keys without exposing values, then add only the missing configuration through the intended source of truth.
 3. Use current Blueprint resource references rather than copied connection strings, and use an appropriate secret mechanism for sensitive values.
 4. Apply the applicable deploy and verify successful startup in logs.
@@ -336,7 +336,7 @@ buildCommand: pip install -r requirements.txt
 
 ### 6. HEALTH_CHECK_TIMEOUT
 
-Read [deployments.md](deployments.md) for current health-check behavior, timing, and service-type support before interpreting this failure.
+Read [deployments.md](../../../shared/references/deployments.md) for current health-check behavior, timing, and service-type support before interpreting this failure.
 
 **MCP Detection:**
 ```

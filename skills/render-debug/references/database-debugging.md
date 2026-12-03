@@ -63,7 +63,7 @@ query_render_postgres(
 )
 ```
 
-Connection limits vary by Postgres compute plan. Fetch the current plan table and limits using [compute-plans.md](compute-plans.md), then compare them with the database's live `max_connections` value.
+Connection limits vary by Postgres compute plan. Fetch the current plan table and limits using [compute-plans.md](../../../shared/references/compute-plans.md), then compare them with the database's live `max_connections` value.
 
 ### Fix Connection Issues
 

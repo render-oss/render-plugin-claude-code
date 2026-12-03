@@ -1,6 +1,6 @@
 # Private Service Patterns
 
-Read [private-networking.md](private-networking.md) first for current private-network scope, address, port, protocol, and Blueprint-reference behavior.
+Read [private-networking.md](../../../shared/references/private-networking.md) first for current private-network scope, address, port, protocol, and Blueprint-reference behavior.
 
 ## Microservice Topology
 
@@ -89,7 +89,7 @@ Application services send telemetry to `otel-collector:<port>` on the private ne
 
 - Private services **must** bind to at least one port
 - Bind to `0.0.0.0`, not `127.0.0.1` or `localhost`
-- The `PORT` env var defaults to `10000`; confirm current restrictions in [private-networking.md](private-networking.md) before choosing another port
+- The `PORT` env var defaults to `10000`; confirm current restrictions in [private-networking.md](../../../shared/references/private-networking.md) before choosing another port
 - Multiple ports: your service can listen on multiple ports, but `fromService` only exposes the primary port via `property: port`
 
 ## Private Service vs Web Service

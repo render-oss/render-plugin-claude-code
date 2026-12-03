@@ -15,7 +15,7 @@ metadata:
 
 # Environment Variables on Render
 
-Before inspecting or changing environment variables, secrets, secret files, or environment groups, read `references/environment-variables.md` for the current documentation, source-of-truth, safety, and mutation workflow.
+Before inspecting or changing environment variables, secrets, secret files, or environment groups, read `../../shared/references/environment-variables.md` for the current documentation, source-of-truth, safety, and mutation workflow.
 
 Blueprint wiring examples and language-specific application notes live under `references/`.
 
@@ -33,11 +33,11 @@ For full Blueprint authoring, pair with **render-blueprints**. For first-time de
 
 ## Blueprint Wiring (Summary)
 
-After reading `references/environment-variables.md`, use `references/wiring-reference.md` for task-specific `fromDatabase`, `fromService`, and `fromGroup` examples. Consult **render-blueprints** for the complete Blueprint workflow.
+After reading `../../shared/references/environment-variables.md`, use `references/wiring-reference.md` for task-specific `fromDatabase`, `fromService`, and `fromGroup` examples. Consult **render-blueprints** for the complete Blueprint workflow.
 
 ## Platform-Injected Variables
 
-Use the current default-variable reference fetched through `references/environment-variables.md` instead of relying on a fixed catalog. Language-specific application notes remain in `references/platform-variables.md`.
+Use the current default-variable reference fetched through `../../shared/references/environment-variables.md` instead of relying on a fixed catalog. Language-specific application notes remain in `references/platform-variables.md`.
 
 ## Runtime-Specific Defaults
 
@@ -49,11 +49,11 @@ Always bind HTTP servers to **`0.0.0.0`** and **`PORT`** (or the stack’s docum
 
 ## Common Issues
 
-`WEB_CONCURRENCY` defaults differ for some older and newer services. When debugging worker counts, compare service creation date and explicit overrides, then confirm current behavior using `references/environment-variables.md` and `references/platform-variables.md`.
+`WEB_CONCURRENCY` defaults differ for some older and newer services. When debugging worker counts, compare service creation date and explicit overrides, then confirm current behavior using `../../shared/references/environment-variables.md` and `references/platform-variables.md`.
 
 ## References
 
-- `references/environment-variables.md` — Current configuration docs, secret handling, groups, platform variables, and mutation safety
+- `../../shared/references/environment-variables.md` — Current configuration docs, secret handling, groups, platform variables, and mutation safety
 - `references/wiring-reference.md` — Blueprint cross-resource wiring examples and workspace edge cases
 - `references/platform-variables.md` — Concurrency, native-runtime versus Docker behavior, and application parsing notes
 

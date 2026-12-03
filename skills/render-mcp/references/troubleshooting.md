@@ -6,19 +6,19 @@
 
 **Cause:** MCP server not configured in the AI tool.
 
-**Fix:** Follow the current setup and verification workflow in [render-access.md](render-access.md).
+**Fix:** Follow the current setup and verification workflow in [render-access.md](../../../shared/references/render-access.md).
 
 ### "Connection refused" or timeout
 
 **Cause:** Network issue or incorrect URL.
 
-**Fix:** Confirm the current endpoint and transport using [render-access.md](render-access.md), check internet connectivity, and account for corporate firewalls that might block MCP connections.
+**Fix:** Confirm the current endpoint and transport using [render-access.md](../../../shared/references/render-access.md), check internet connectivity, and account for corporate firewalls that might block MCP connections.
 
 ### "Transport error" or "SSE not supported"
 
 **Cause:** Using the wrong transport or URL.
 
-**Fix:** Reconfigure the client from the current MCP documentation fetched through [render-access.md](render-access.md).
+**Fix:** Reconfigure the client from the current MCP documentation fetched through [render-access.md](../../../shared/references/render-access.md).
 
 ## Authentication Errors
 
@@ -32,11 +32,11 @@
 
 **Cause:** OAuth authorization or API key doesn't have access to the requested resource, or wrong workspace.
 
-**Fix:** Verify the intended workspace and confirm that the authenticated account has access to it, following [render-access.md](render-access.md).
+**Fix:** Verify the intended workspace and confirm that the authenticated account has access to it, following [render-access.md](../../../shared/references/render-access.md).
 
 ## Tool-Specific Issues
 
-Use the current client-specific setup instructions fetched through [render-access.md](render-access.md). Also check these local failure modes:
+Use the current client-specific setup instructions fetched through [render-access.md](../../../shared/references/render-access.md). Also check these local failure modes:
 
 ### Cursor
 
@@ -59,7 +59,7 @@ Use the current client-specific setup instructions fetched through [render-acces
 
 ### "No workspace selected"
 
-**Fix:** Follow the workspace-selection workflow in [render-access.md](render-access.md).
+**Fix:** Follow the workspace-selection workflow in [render-access.md](../../../shared/references/render-access.md).
 
 ### Operations return empty results
 
@@ -69,4 +69,4 @@ Use the current client-specific setup instructions fetched through [render-acces
 
 ## MCP vs CLI Fallback
 
-Use the supported fallback selection in [render-access.md](render-access.md), then inspect the current CLI or MCP capability surface instead of relying on a fixed comparison table.
+Use the supported fallback selection in [render-access.md](../../../shared/references/render-access.md), then inspect the current CLI or MCP capability surface instead of relying on a fixed comparison table.
