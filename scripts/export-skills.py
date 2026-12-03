@@ -39,6 +39,10 @@ INSTALLER_STEP = re.compile(
     r"^(?P<indent>[ \t]*)- name: Install Render CLI\n(?:(?P=indent)[ \t]+\S.*\n)*",
     re.MULTILINE,
 )
+# A parenthetical aside about the installer script, such as "(remember
+# `export PATH=...` after `install.sh` on Linux)". It no longer applies once
+# installation points at the docs.
+INSTALLER_ASIDE = re.compile(r"[ \t]*\([^()\n]*install\.sh[^()\n]*\)")
 # What must not ship: a downloaded installer script, or a shell fed a script.
 FORBIDDEN = re.compile(r"install\.sh|\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|sudo\s+(?:ba|z)?sh\b")
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
@@ -72,6 +76,7 @@ def replace_installers(root: Path) -> None:
             text,
         )
         new = INSTALLER_STEP.sub(step, new)
+        new = INSTALLER_ASIDE.sub("", new)
         if new != text:
             doc.write_text(new)
             print(f"  installer replaced: {doc.relative_to(root)}")
