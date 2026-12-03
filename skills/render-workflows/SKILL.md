@@ -1,22 +1,24 @@
 ---
 name: render-workflows
 description: >-
-  Build, validate locally, deploy, and troubleshoot Render Workflows with the
-  current Python or TypeScript SDK. Use for defining or chaining tasks,
+  Onboard first-time users, build, validate locally, deploy, and troubleshoot
+  Render Workflows with the current Python or TypeScript SDK. Use for guided
+  first-prompt setup (local testing, deploying an example agent workflow, and
+  expanding to additional workflow use cases), defining or chaining tasks,
   integrating the SDK into an existing project, running tasks with the local
   development server, optionally scaffolding a starter, authoring
   "type: workflow" in render.yaml, triggering runs from application code, and
-  releasing workflows, adopting durable steps, checking durable sleep and flow-to-task invocation support, and verifying recovery and replay.
+  releasing workflows, adopting durable steps, sleep, task invocation, and
+  recovery/replay.
 license: MIT
 compatibility: >-
-  Requires Render SDK 1.x. Local validation requires Render CLI 2.12.0+;
-  optional scaffolding and CLI deployment require Render CLI 2.16.0+.
-  Blueprints support "type: workflow" (no service-level plan). Durable workflow
-  APIs require SDK 1.7.0 or a compatible development SDK and backend; SDK 1.5.0 does not
-  include durable entry points.
+  Requires Render SDK 1.x (Python SDK 1.9.0+ requires Python 3.11+) and Render
+  CLI 2.12.0+ (2.16.0+ for init/create, 2.35.0+ for deployed flows, 2.37.0+ for
+  local flows). Durable flows require SDK 1.7.0+. Blueprints support
+  "type: workflow" (no service-level plan).
 metadata:
   author: Render
-  version: "2.0.0"
+  version: "2.2.0"
   category: workflows
 ---
 
@@ -26,9 +28,28 @@ Render Workflows is an SDK-based product for orchestrating long-running distribu
 
 When choosing between a Workflow, cron job, and background worker, read [references/service-types.md](../../shared/references/service-types.md).
 
-Use Render SDK 1.x APIs (`render>=1.0.1` for Python or `@renderinc/sdk` version 1.x for TypeScript). Local validation requires Render CLI 2.12.0 or later. Use CLI 2.16.0 or later when using the complete optional scaffolding and CLI deployment flow. Prefer the latest compatible releases. Python and TypeScript SDK 1.7.0 add durable flows; verify backend support separately. SDK 1.5.0 and CLI 2.32.0 alone do not enable durable workflows.
+Use Render SDK 1.x APIs (`render` for Python or `@renderinc/sdk` for TypeScript; Python SDK **1.9.0+** requires Python 3.11+). Prefer the latest compatible SDK and CLI releases. Key version gates:
 
-Render Workflows and its SDKs can introduce breaking changes. Treat the installed SDK version as authoritative for an existing project. For new projects, use the current official documentation and starter templates.
+| Feature | Minimum SDK | Minimum CLI |
+| --- | --- | --- |
+| Tasks, local dev (`render workflows dev`) | `1.0.1` (Py) / `1.0.0` (TS) | `2.12.0` |
+| `render workflows init` and `create` | `1.0.1` (Py) / `1.0.0` (TS) | `2.16.0` |
+| `ctx.metadata` run IDs & idempotency keys | `1.2.0` | `2.29.0` (local `ctx.metadata` IDs) |
+| Durable flows (`@app.flow` / `flow()`, `ctx.step`, `run_flow` / `runFlow`) | `1.7.0` (`1.8.0` Py catchable `StepError`; `1.10.0` TS structured `StepError`) | `2.35.0` (`render workflows flows` CLI) |
+| Local durable flows & crash replay in `render workflows dev`, `flows list --local` | `1.7.0` (`1.8.0+` Py recommended) | `2.37.0` |
+| Inspect inline step retry attempts (`flows runs steps attempts list/show`) | `1.7.0` | `2.38.0` |
+
+Render Workflows and its SDKs evolve quickly. Treat the installed SDK and CLI versions as authoritative for an existing project, and verify actual exports and signatures against the installed package before generating code. For new projects, install the latest 1.x SDK and current CLI.
+
+## First-Time Onboarding Fast Path
+
+When the user gives an open-ended getting-started prompt — such as *"Read github.com/render-oss/skills/tree/main/skills/render-workflows to set up and run a workflow"*, *"Read github.com/render-oss/skills to set up and run a workflow"*, or *"build and deploy my first workflow"* — follow [references/onboarding-quickstart.md](references/onboarding-quickstart.md):
+
+1. **Preflight silently first**: inspect workspace language, Python/Node runtime versions (Python 3.11+ for SDK 1.9.0+), Git remote, existing `render.yaml`, `render --version`, `render whoami --output json`, and `render workspace current --output json` before asking questions.
+2. **Start with a zero-key TypeScript Durable Flow**: demonstrate `ctx.step` → `ctx.sleep` → `ctx.invoke` → final step, with retries and fallback. Honor explicit language choices and existing projects. Follow the onboarding guide for capability checks and reduced demos when support is missing.
+3. **Verify locally end-to-end**: run `render workflows dev`, confirm registration (`flows list --local` for flows on CLI 2.37.0+, `tasks list --local` for tasks), execute a real run via CLI and a companion SDK client script (`RENDER_USE_LOCAL_DEV=true`), verify sleep/wake and the invoked child result when supported, stop the dev server, and show how to re-test locally.
+4. **Deploy to Render and run once live**: ask one concise confirmation (workspace, name, region, Git remote), help resolve only missing CLI/login/remote prerequisites, create the workflow (Blueprint if the repo uses `render.yaml`, else `render workflows create`), wait for `ready`, verify registration, and trigger one live run to completion.
+5. **Close the loop and expand**: return the Dashboard link (`https://dashboard.render.com/wf/<workflow-id>`), local/remote run commands, SDK trigger snippet (`runFlow`/`run_flow` or `runTask`/`run_task`), and 2–3 workflow candidates grounded in the user's app. Recommend the best first experiment and offer to build it; see the onboarding guide.
 
 ## Tasks and Flows
 
@@ -204,7 +225,7 @@ For replay errors or recovery testing, read [references/durability.md](reference
 
 ## Deploy the Workflow
 
-Creating or releasing a workflow changes the user's Render account. Only do it when deployment is part of the request and the selected primitive has been validated where execution is supported.
+Creating or releasing a workflow changes the user's Render account. For targeted local-development or code-editing requests, only deploy when deployment is part of the request. For open-ended onboarding requests (such as *"set up and run a workflow"*), complete local validation first and then proactively ask one concise confirmation to deploy to Render and trigger a first live run (see [references/onboarding-quickstart.md](references/onboarding-quickstart.md)). Always validate the selected primitive before deploying.
 
 Before deploying or interpreting deploy status, read [references/deployments.md](../../shared/references/deployments.md), including its Workflow-specific task-registration behavior.
 
@@ -314,6 +335,7 @@ Before setting a task's `plan`, estimating cost, or advising on capacity, consul
 
 ## References
 
+- [references/onboarding-quickstart.md](references/onboarding-quickstart.md): guided first-prompt onboarding from zero-key local test to Render deploy and next-workflow expansion
 - [references/render-access.md](../../shared/references/render-access.md): shared authentication, secrets, workspace selection, and CLI usage
 - [references/blueprints.md](../../shared/references/blueprints.md): shared Blueprint specification, validation, and sync guidance
 - [references/flows.md](references/flows.md): flow APIs, examples, execution rules, clients, and CLI inspection
