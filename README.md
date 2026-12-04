@@ -87,21 +87,7 @@ The MCP server and the Render CLI (below) are complementary: MCP covers day-to-d
 
 ## For maintainers
 
-Run the sync script to refresh `skills/` from [render-oss/skills](https://github.com/render-oss/skills):
-
-```bash
-./scripts/sync-skills.sh
-```
-
-GitHub Actions also runs `.github/workflows/sync-skills.yml` each day and opens a pull request when upstream skills change.
-
-After copying, the sync runs `scripts/export-skills.py` (needs Python 3), which adapts the skills for the plugin directory:
-
-- Replaces Render CLI installer commands with links to the official installation instructions, and fails if any download-and-run installer remains. When it fails, extend `replace_installers()` or fix the skill upstream.
-- Upstream copies shared reference files into every skill that uses them. The plugin keeps one copy of each in `shared/references/` and points the skills' links there, which keeps the plugin's file count down.
-- Fails if any relative link in the skills no longer resolves.
-
-Edit skill content in [render-oss/skills](https://github.com/render-oss/skills), not here: the next sync overwrites `skills/` and `shared/`.
+Edit skill content in [render-oss/skills](https://github.com/render-oss/skills). The Claude Code bundle links to shared files in `shared/references/`. Its export script adapts CLI installation instructions and checks relative links.
 
 ## License
 
